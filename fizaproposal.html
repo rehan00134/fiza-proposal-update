@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2;
+            color: #d63384;
+            padding: 50px;
+            overflow: hidden; /* Prevent scrolling */
+            position: relative;
+            transition: background-color 0.5s ease; /* For crazy color changes */
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+        #counter {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #ff1493;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.1s ease; /* Faster transitions for craziness */
+            position: absolute; /* Allow absolute positioning for movement */
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+            left: 50%;
+            top: 60%; /* Moved down to avoid overlapping with the text */
+            transform: translate(-50%, -50%) scale(1);
+            animation: pulse 1s infinite; /* Added pulsing for fun */
+        }
+        #no {
+            background-color: #ccc;
+            color: #333;
+        }
+        #yes:hover {
+            background-color: #ff1493;
+        }
+        #no:hover {
+            background-color: #aaa;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        .shake {
+            animation: shake 0.5s infinite;
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: red;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); opacity: 1; }
+            50% { transform: translateY(-20px); opacity: 0.5; }
+            100% { transform: translateY(0px); opacity: 1; }
+        }
+        .confetti {
+            position: absolute;
+            font-size: 1.5em;
+            animation: confettiFall 2s linear infinite;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 105, 180, 0.9);
+            color: white;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="question">Will you be my Valentine?</h1>
+    <div id="counter">No clicks: 0</div>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+    <div id="celebration" class="celebration">
+        <div>Yay! I love you sm Fiza, mwahh mwaahh! ❤️💕</div>
+    </div>
+
+    <script>
+        let yesSize = 1; // Initial scale for yes button
+        let noClicks = 0; // Counter for no clicks
+        const maxClicks = 10; // After this, crazy mode
+        const colors = ['#ffe6f2', '#ffccdd', '#ffb3ba', '#ff9999', '#ff8080']; // Crazy color palette
+
+        const yesButton = document.getElementById('yes');
+        const noButton = document.getElementById('no');
+        const body = document.body;
+        const question = document.getElementById('question');
+        const counter = document.getElementById('counter');
+        const celebration = document.getElementById('celebration');
+
+        // Function to move no button to random position instantly (faster and crazier)
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noButton.style.left = `${x}px`;
+            noButton.style.top = `${y}px`;
+            noButton.style.transition = 'none'; // Instant move for craziness
+        }
+
+        // Function to create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        // Function to create confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.textContent = ['🎉', '✨', '💖', '🌟'][Math.floor(Math.random() * 4)];
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDelay = Math.random() * 2 + 's';
+            body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 2000);
+        }
+
+        noButton.addEventListener('click', () => {
+            noClicks++;
+            counter.textContent = `No clicks: ${noClicks}`;
+            yesSize += 0.3; // Increase size of yes button more aggressively
+            yesButton.style.transform = `translate(-50%, -50%) scale(${yesSize})`;
+
+            // Move no button to random position instantly
+            moveNoButton();
+
+            // Change background color randomly for craziness
+            body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // Add shake effect to body after 3 clicks (earlier for more fun)
+            if (noClicks >= 3) {
+                body.classList.add('shake');
+                setTimeout(() => body.classList.remove('shake'), 500);
+            }
+
+            // Create confetti on every "No" click after 5
+            if (noClicks >= 5) {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(createConfetti, i * 100);
+                }
+            }
+
+            // After maxClicks, hide no button, change question, and ramp up hearts
+            if (noClicks >= maxClicks) {
+                noButton.style.display = 'none';
+                question.textContent = "Come on, say yes already! 😘";
+                // Start creating hearts and confetti every 500ms for extra craziness
+                setInterval(createHeart, 500);
+                setInterval(createConfetti, 500);
+            }
+        });
+
+        yesButton.addEventListener('click', () => {
+            // Remove shake, show celebration screen, and create tons of hearts/confetti
+            body.classList.remove('shake');
+            celebration.style.display = 'flex';
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 50);
+                setTimeout(createConfetti, i * 50);
+            }
+            // Hide original elements
+            question.style.display = 'none';
+            counter.style.display = 'none';
+            yesButton.style.display = 'none';
+            noButton.style.display = 'none';
+        });
+
+        // Initial position for no button
+        moveNoButton();
+    </script>
+</body>
+</html>
